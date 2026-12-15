@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cancel·lacions que no són de clients</title>
+<meta name="description" content="Data storytelling sobre les cancel·lacions de dos hotels portuguesos (2015-2017). PAC3 de Visualització de dades, UOC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estil.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="data.js"></script>
+</head>
+<body>
+
+<header class="portada">
+  <p class="avant">Dos hotels de Portugal · 117.395 reserves · juliol 2015 – agost 2017</p>
+  <h1>Les cancel·lacions que no són de clients</h1>
+  <p class="entradeta">El City Hotel de Lisboa perd quatre de cada deu reserves. Però una bona part d'aquestes cancel·lacions no les fa cap client que canviï de plans: són blocs d'habitacions que grups i agències reserven i alliberen en massa.</p>
+  <p class="autor">Adrià Martí Comas · PAC3 Visualització de dades · UOC</p>
+  <p class="salt"><a href="com-sha-fet.html">Com s'ha fet aquesta història →</a></p>
+</header>
+
+<main>
+
+<!-- 1. EXPOSICIÓ -->
+<section id="s1" class="pas">
+  <p class="num">1</p>
+  <h2>Gairebé 4 de cada 10 reserves no arriben mai a l'hotel</h2>
+  <p>Les dades recullen totes les reserves de dos hotels portuguesos: un hotel urbà a Lisboa i un resort a l'Algarve. Per a cada reserva sabem si es va cancel·lar, quan, per quin canal i amb quin tipus de dipòsit.</p>
+  <div class="kpis">
+    <div class="kpi"><span class="kpi-valor" id="kpi-global">–</span><span class="kpi-etiqueta">de les reserves es cancel·len</span></div>
+    <div class="kpi"><span class="kpi-valor" id="kpi-n">–</span><span class="kpi-etiqueta">reserves analitzades</span></div>
+  </div>
+  <div class="grafic" id="g1" role="img" aria-label="Taxa de cancel·lació per hotel"></div>
+  <details><summary>Veure les dades</summary><div id="t1"></div></details>
+  <p>L'hotel de Lisboa cancel·la molt més que el de l'Algarve. Per què?</p>
+</section>
+
+<!-- 2. ACCIÓ CREIXENT -->
+<section id="s2" class="pas">
+  <p class="num">2</p>
+  <h2>A primera vista, sembla un problema dels clients portuguesos</h2>
+  <p>Si mirem els països amb més de 1.000 reserves, Portugal destaca molt per sobre de la resta: cancel·la més del doble que el Regne Unit, França o Alemanya.</p>
+  <div class="grafic alt" id="g2" role="img" aria-label="Taxa de cancel·lació per país d'origen"></div>
+  <details><summary>Veure les dades</summary><div id="t2"></div></details>
+  <p class="avis">Si ens aturéssim aquí, la conclusió seria endurir les condicions per al mercat local. Abans, però, cal mirar una altra variable.</p>
+</section>
+
+<!-- 3. CLÍMAX -->
+<section id="s3" class="pas climax">
+  <p class="num">3</p>
+  <h2>Les reserves «no reemborsables» es cancel·len gairebé totes</h2>
+  <p>Una reserva amb un pagament que cobreix tota l'estada hauria de ser la més segura: si cancel·les, perds els diners. Les dades diuen el contrari.</p>
+  <div class="grafic baix" id="g3" role="img" aria-label="Taxa de cancel·lació segons el tipus de dipòsit"></div>
+  <details><summary>Veure les dades</summary><div id="t3"></div></details>
+  <p class="nota">S'omet la categoria «Refundable» (162 reserves, 0,1 % del total).</p>
+  <p>Per què algú que ja ha pagat cancel·laria en un 99 % dels casos? La resposta és que, molt probablement, no és «algú».</p>
+</section>
+
+<!-- 4. ACCIÓ DECREIXENT 1 -->
+<section id="s4" class="pas">
+  <p class="num">4</p>
+  <h2>No són clients: són blocs que es cancel·len en massa</h2>
+  <p>Si mirem <em>quin dia</em> es va registrar cada cancel·lació, les reserves no reemborsables no es reparteixen al llarg del temps com la resta: arriben en onades d'un sol dia.</p>
+  <div class="grafic" id="g4" role="img" aria-label="Cancel·lacions per dia en què es van registrar"></div>
+  <p>El 21 d'octubre de 2015, una sola agència va cancel·lar <strong id="pic-agent">1.333</strong> reserves de grup d'un sol cop, repartides en <strong id="pic-dates">53</strong> dates d'arribada diferents (de desembre de 2015 a març de 2017). Els cinc dies amb més cancel·lacions no reemborsables:</p>
+  <div id="t4"></div>
+</section>
+
+<!-- 5. ACCIÓ DECREIXENT 2 -->
+<section id="s5" class="pas">
+  <p class="num">5</p>
+  <h2>No tenen cap senyal d'un client real</h2>
+  <p>Un client que pensa venir demana un llit concret, un lloc d'aparcament o canvia alguna data. Les reserves no reemborsables gairebé mai ho fan, i el 96 % formen part de blocs de 5 o més reserves idèntiques.</p>
+  <div class="grafic" id="g5" role="img" aria-label="Perfil de les reserves segons el tipus de dipòsit"></div>
+  <details><summary>Veure les dades</summary><div id="t5"></div></details>
+  <p>El 63 % són del segment de grups i el 34 % d'agències i operadors tradicionals; el 97 % consten com a reserves de Portugal i el 88 % són del City Hotel.</p>
+</section>
+
+<!-- 6. RESOLUCIÓ -->
+<section id="s6" class="pas">
+  <p class="num">6</p>
+  <h2>Separant els blocs, el panorama canvia</h2>
+  <p>Què passaria amb les xifres de les seccions 1 i 2 si calculéssim la cancel·lació només amb les reserves que <em>no</em> són blocs no reemborsables?</p>
+  <div class="kpis">
+    <div class="kpi accent"><span class="kpi-valor" id="kpi-pes">–</span><span class="kpi-etiqueta">de les cancel·lacions del City Hotel són d'aquests blocs</span></div>
+  </div>
+  <p class="instruccio"><strong>Prova-ho:</strong> canvia d'opció i mira com es mouen les barres.</p>
+  <div class="selector" role="group" aria-label="Quines reserves es fan servir per calcular la cancel·lació">
+    <button type="button" data-mode="totes" aria-pressed="true">Totes les reserves</button>
+    <button type="button" data-mode="sense" aria-pressed="false">Sense blocs no reemborsables</button>
+  </div>
+  <div class="grafic" id="g6" role="img" aria-label="Taxa de cancel·lació per hotel, origen i país, amb o sense els blocs no reemborsables"></div>
+  <p class="g6-resum" id="g6-resum" aria-live="polite"></p>
+  <details><summary>Veure les dades</summary><div id="t6"></div></details>
+</section>
+
+<!-- 7. CONCLUSIÓ -->
+<section id="s7" class="pas">
+  <p class="num">7</p>
+  <h2>Què en podem treure, i què no</h2>
+  <p class="resposta"><strong>Per què Lisboa cancel·la més que l'Algarve?</strong> En bona part, pels blocs. Amb totes les reserves, el City Hotel cancel·la 14 punts més que el Resort; sense els blocs, només 6. El Resort també en té, però són pocs (el 12 % de tots els no reemborsables) i gairebé no mouen la seva taxa (del 28 % al 25 %).</p>
+  <div class="dues-col">
+    <div>
+      <h3>Recomanacions</h3>
+      <ol>
+        <li><strong>Mesurar la cancel·lació per separat</strong> per a clients individuals i per a blocs de grups i agències. Barrejar-les infla la taxa del City Hotel d'un 31 % a un 42 %.</li>
+        <li><strong>Revisar els contractes amb les agències</strong> que alliberen blocs sencers: una sola en va alliberar més de 1.300 reserves en un dia.</li>
+        <li><strong>No jutjar el mercat local</strong> a partir de la taxa global: sense els blocs, Portugal passa del 58 % al 40 %. Continua per sobre dels clients estrangers (23 %), però la distància es redueix a la meitat, de 34 a 17 punts.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Límits de les dades</h3>
+      <ul>
+        <li>«Non Refund» no és la política de la reserva: els autors de les dades el dedueixen dels pagaments registrats abans de l'arribada o de la cancel·lació (Antonio et al., 2019, Table 1).</li>
+        <li>No hi ha cap identificador de contracte o de grup. Que siguin contingents d'agència és la interpretació més coherent amb les dades, però no es pot confirmar.</li>
+        <li>L'hotel sovint no coneix el país real fins al check-in (Antonio et al., 2019, p. 45): una part de la diferència que queda entre Portugal i l'estranger també pot ser un artefacte.</li>
+        <li>Són només dos hotels: no es pot generalitzar a tot el sector.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer>
+  <p><strong>Dades:</strong> N. Antonio, A. de Almeida, L. Nunes (2019). <em>Hotel booking demand datasets</em>. Data in Brief, 22, 41–49. S'han eliminat les reserves amb 5 o més adults, 5 o més nens o nadons, preu per nit ≤ 0 € o ≥ 1.000 €, i les de 0 nits o 0 persones (117.395 de 119.390).</p>
+  <p><strong>Mètode:</strong> anàlisi en R (notebook de la PAC, seccions 7 i 7b); dades agregades amb <code>exporta_dades.R</code>; visualització amb Plotly.js.</p>
+  <p><a href="com-sha-fet.html">Com s'ha fet aquesta història: preguntes, hipòtesis i eines →</a></p>
+</footer>
+
+
+
+<script src="app.js"></script>
+</body>
+</html>

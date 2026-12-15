@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com s'ha fet · Les cancel·lacions que no són de clients</title>
+<meta name="description" content="Data storytelling sobre les cancel·lacions de dos hotels portuguesos (2015-2017). PAC3 de Visualització de dades, UOC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body class="pagina-annex">
+
+<main class="annex-dins">
+  <p class="tornar dalt"><a href="index.html">← Torna a la història</a></p>
+
+    <p class="avant">Darrere la història · Les cancel·lacions que no són de clients</p>
+    <h1>Com s'ha fet</h1>
+    <p>Aquesta història és el resultat d'una exploració més àmplia. Abans de mirar les dades vaig escriure cinc preguntes, cadascuna amb el que esperava trobar. Només una ha acabat sent la història.</p>
+
+    <h3>1. Les preguntes inicials</h3>
+    <table class="preguntes">
+      <thead><tr><th>Pregunta</th><th>Què esperava</th><th>Què han dit les dades</th><th>Veredicte</th></tr></thead>
+      <tbody>
+        <tr><td>Les reserves fetes amb més antelació es cancel·len més?</td><td>Sí: més temps perquè canviïn els plans</td><td>Sí: del 12 % (menys d'una setmana) al 71 % (més d'un any) al City Hotel. Es manté sense els blocs.</td><td><span class="veredicte si">Confirmada</span></td></tr>
+        <tr class="destacada"><td><strong>Les reserves no reemborsables es cancel·len menys?</strong></td><td>Sí, molt menys: cancel·lar fa perdre diners</td><td><strong>No: es cancel·len el 99,4 %</strong>, contra el 28,7 % de les reserves sense dipòsit.</td><td><span class="veredicte no">Contradita</span></td></tr>
+        <tr><td>Els clients habituals cancel·len menys?</td><td>Sí: coneixen l'hotel</td><td>Sí (7 % contra 29 % al Resort), excepte en el segment de grups, on passa al revés.</td><td><span class="veredicte mig">Matisada</span></td></tr>
+        <tr><td>Com varia el preu per nit al llarg de l'any?</td><td>Pic fort a l'estiu a l'Algarve; Lisboa més estable</td><td>Algarve: el preu es multiplica per 4,1 (novembre → agost). Lisboa: per 1,5 (gener → maig).</td><td><span class="veredicte si">Confirmada</span></td></tr>
+        <tr><td>Les famílies amb fills paguen més?</td><td>Sí, i viatgen a l'estiu i a l'Algarve</td><td>Per habitació, sí (158 € contra 72 € al Resort). Per persona, no: paguen igual o menys.</td><td><span class="veredicte mig">Matisada</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>2. Per què aquesta història i no una altra</h3>
+    <div class="dues-col">
+      <div>
+        <p><strong>Triada: el dipòsit.</strong> És l'única que contradiu la hipòtesi inicial, i quatre indicadors independents apunten al mateix (blocs idèntics, cancel·lacions en massa, cap petició especial, cap modificació). A més, té una conseqüència pràctica: canvia com s'ha de mesurar la cancel·lació.</p>
+      </div>
+      <div>
+        <p><strong>Descartades:</strong></p>
+        <ul>
+          <li><strong>Temporada del preu:</strong> sòlida, però previsible. És la història alternativa.</li>
+          <li><strong>Antelació:</strong> coneguda, i en part l'expliquen els mateixos blocs (183 dies d'antelació mediana).</li>
+          <li><strong>Clients habituals:</strong> només són el 3 % de les reserves.</li>
+          <li><strong>Famílies:</strong> la diferència desapareix si es calcula per persona.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>3. Com es va comprovar</h3>
+    <p>Abans de construir la història, la troballa del dipòsit es va posar a prova de diverses maneres: si les reserves anaven en blocs, si es cancel·laven el mateix dia, si tenien senyals de client real, i com canviaven les taxes de Portugal i de cada hotel en treure-les. Totes les proves van en la mateixa direcció. Els límits que no es poden resoldre amb aquestes dades són a la <a href="index.html#s7">secció 7 de la història</a>.</p>
+
+    <h3>4. Eines</h3>
+    <ul class="eines">
+      <li><strong>R i RStudio</strong> (tidyverse, ggplot2): neteja de les dades, exploració i contrastos, al notebook <code>hotel_bookings_PAC3.R</code>.</li>
+      <li><strong>R</strong> (<code>exporta_dades.R</code>): càlcul de les dades agregades que fa servir aquesta pàgina, amb la mateixa neteja.</li>
+      <li><strong>HTML, CSS i Plotly.js</strong>: la pàgina i els gràfics. S'ha triat en lloc de Flourish per tenir control total sobre el selector «amb / sense blocs» de la secció 6 (animació de les barres, marca del valor anterior, text que s'actualitza) i sobre les anotacions i la tipografia.</li>
+    </ul>
+
+    <p class="tornar"><a href="index.html">← Torna a la història</a></p>
+  </main>
+
+</body>
+</html>
